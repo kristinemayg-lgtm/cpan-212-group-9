@@ -1,8 +1,3 @@
-let API_ORIGIN = process.env.API_ORIGIN;
-if (!API_ORIGIN) {
-    API_ORIGIN = 'http://localhost:4000';
-}
-
 // Load multiple users, with the option of searching
 export async function getUsers({username, search}) {
     // Check if username is being used
@@ -16,7 +11,7 @@ export async function getUsers({username, search}) {
         params += `${params ? '&' : '?'}search=${encodeURIComponent(search)}`;
     } 
 
-    const res = await fetch(`${API_ORIGIN}/api/users${params}`, {
+    const res = await fetch(`/api/users${params}`, {
         cache: 'no-store',
     });
 
@@ -30,7 +25,7 @@ export async function getUsers({username, search}) {
 
 // Load one user
 export async function getUserById(id) {
-    const res = await fetch (`${API_ORIGIN}'/api/users/${id}`, {
+    const res = await fetch (`/api/users/${id}`, {
         cache: 'no-store',
     });
 
@@ -48,7 +43,7 @@ export async function getUserById(id) {
 
 // Create one user
 export async function registerUser({ username, email, password }) {
-    return authRequest('/api/auth/register', {   
+    return authRequest('/api/users/register', {   
         method: "POST",
         body: JSON.stringify({
             name: username, email, password,
@@ -57,18 +52,18 @@ export async function registerUser({ username, email, password }) {
 }
 
 export async function loginUser({ email, password }) {
-    return authRequest('/api/auth/login', {
+    return authRequest('/api/users/login', {
         method: 'POST',
         body: JSON.stringify({ email, password }),
     });
 }
 
 export async function getCurrentUser() {
-    return authRequest('/api/auth/me');
+    return authRequest('/api/users/me');
 }
 
 export async function logoutUser() {
-    return authRequest('/api/auth/logout', {
+    return authRequest('/api/users/logout', {
         method: 'POST',
     }, true);
 }
